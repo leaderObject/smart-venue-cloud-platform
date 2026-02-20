@@ -1,0 +1,25 @@
+server:
+  port: 8205
+spring:
+  application:
+    name: service-oss
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 1024MB
+      max-request-size: 10240MB
+  cloud:
+    nacos:
+      server-addr: 192.168.254.155:8848
+
+
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: yygh-fangyi
+    access_key_id: ${AccessKeyId}
+    access_key_secret: ${AccessKeySecret}
+
+
+

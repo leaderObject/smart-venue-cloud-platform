@@ -1,0 +1,40 @@
+spring:
+  cloud:
+    nacos:
+      server-addr: 192.168.254.155:8848
+      discovery:
+        enabled: true
+  application:
+    name: service-sms
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  redis:
+    host: 192.168.254.155
+    port: 6379
+    database: 0
+    lettuce:
+      pool:
+        max-wait: -1
+        max-active: 20
+        min-idle: 0
+        max-idle: 5
+  rabbitmq:
+    host: 192.168.254.155
+    username: root
+    password: root
+    port: 5672
+    virtual-host: rabbit_vhost
+
+aliyun:
+  host: https://gyytz.market.alicloudapi.com
+  path: /sms/smsSend
+  method: POST
+  appcode: ${appcode}
+  smsSignId: ${smsSignId}
+  templateId: ${templateId}
+server:
+  port: 8206
+logging:
+  level:
+    com: info

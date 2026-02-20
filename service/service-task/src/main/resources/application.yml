@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: service-task
+  profiles:
+    active: dev
+  #全局时间格式化
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  cloud:
+    nacos:
+      server-addr:  192.168.254.155:8848
+  rabbitmq:
+    port: 5672
+    host: 192.168.254.155
+    username: root
+    password: root
+    virtual-host: rabbit_vhost
+server:
+  port: 8208
+

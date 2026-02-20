@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atfangyi.smart.venue.cloud.order.mapper.PaymentInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.atfangyi.smart.venue.cloud.model.order.PaymentInfo">
+        <result column="id" property="id" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="is_deleted" property="isDeleted" />
+        <result column="out_trade_no" property="outTradeNo" />
+        <result column="order_id" property="orderId" />
+        <result column="payment_type" property="paymentType" />
+        <result column="trade_no" property="tradeNo" />
+        <result column="total_amount" property="totalAmount" />
+        <result column="subject" property="subject" />
+        <result column="payment_status" property="paymentStatus" />
+        <result column="callback_time" property="callbackTime" />
+        <result column="callback_content" property="callbackContent" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id,
+        create_time,
+        update_time,
+        is_deleted,
+        out_trade_no, order_id, payment_type, trade_no, total_amount, subject, payment_status, callback_time, callback_content
+    </sql>
+
+</mapper>

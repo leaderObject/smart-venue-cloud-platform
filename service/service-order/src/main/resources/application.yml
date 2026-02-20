@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: service-order
+  datasource:
+    username: root
+    password: fangyi
+    url: jdbc:mysql://localhost:3306/yygh_order?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  profiles:
+    active: dev
+  #全局时间格式化
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  data:
+    mongodb:
+      uri: mongodb://${server.url}:27017/test
+  cloud:
+    nacos:
+      server-addr: ${server.url}:8848
+  redis:
+    database: 3
+    lettuce:
+      pool:
+        max-active: 20
+        max-wait: -1
+        max-idle: 8
+        min-idle: 0
+    host: ${server.url}
+  rabbitmq:
+    host: 192.168.254.155
+    username: root
+    password: root
+    port: 5672
+    virtual-host: rabbit_vhost
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  type-aliases-package: com.atfangyi.smart.venue.cloud.model
+server:
+  port: 8207
+  url: 192.168.254.155
+weixin:
+  pay:
+    #关联的公众号appid
+    appid: wx74862e0dfcf69954
+    #商户号
+    partner: 1558950191
+    #商户key
+    partnerkey: T6m9iK73b0kn9g5v426MKfHQH7X8rKwb
